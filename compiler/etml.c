@@ -15,6 +15,7 @@
  * https://opensource.org/license/mit
  */
 
+#include <stdbool.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
