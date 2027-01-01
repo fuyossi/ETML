@@ -28,7 +28,7 @@ jobs:
             EXT=".exe"
           fi
 
-          OUTPUT_NAME="etml-${TARGET_OS}-${TARGET_ARCH}${EXT}"
+          OUTPUT_NAME="etml${EXT}"
 
           mkdir -p compiler/bin
           
@@ -38,4 +38,4 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: binary-${{ runner.os }}-${{ runner.arch }}
-          path: compiler/bin/etml-*
+          path: compiler/bin/*
