@@ -10,8 +10,23 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
-    runs-on: ${{ matrix.os }}
+        include:
+          - name: Linux-x64
+            runner: ubuntu-latest
+            target: unix
+
+          - name: Linux-arm64
+            runner: ubuntu-24.04-arm
+            target: unix
+
+          - name: macOS-arm64
+            runner: macos-latest
+            target: unix
+
+          - name: Windows-x64
+            runner: windows-latest
+            target: windows
+    runs-on: ${{ matrix.runner }}
 
     steps:
       - name: Checkout
@@ -20,8 +35,7 @@ jobs:
       - name: Build with GCC
         shell: bash
         run: |
-          TARGET_OS=$(echo "${{ runner.os }}" | tr '[:upper:]' '[:lower:]')
-          TARGET_ARCH=$(echo "${{ runner.arch }}" | tr '[:upper:]' '[:lower:]')
+          TARGET_OS=$(echo "${{ matrix.target }}")
 
           EXT=""
           if [ "$TARGET_OS" = "windows" ]; then
@@ -37,5 +51,5 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: binary-${{ runner.os }}-${TARGET_ARCH}
+          name: etml-${{ matrix.name }}
           path: compiler/bin/*
