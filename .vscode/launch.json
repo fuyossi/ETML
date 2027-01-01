@@ -5,7 +5,7 @@
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/compiler/etml.exe",
-            "args": ["\\lang{ja}"],
+            "args": ["-V"],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
             "environment": [],
